@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spend 1 Quadrillion Dollars!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#0f1724; --bg2:#0b1220; --card:#0f1728;
+    --accent:#7dd3fc; --accent-2:#60a5fa; --gold:#ffd166;
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.07), transparent),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+    padding:28px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    gap:20px;
+  }
+
+  .container{
+    width:1100px;
+    max-width:calc(100% - 40px);
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:20px;
+    align-items:start;
+  }
+
+  header{
+    grid-column: 1 / -1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .title{
+    display:flex; gap:12px; align-items:center;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    color:#04263b;font-size:20px;box-shadow:0 6px 18px rgba(2,6,23,.6);
+  }
+  h1{margin:0;font-size:20px;letter-spacing:0.6px}
+  p.lead{margin:0;color:rgba(230,238,248,.7);font-size:13px}
+
+  .controls{
+    display:flex;gap:10px;align-items:center;
+  }
+  .btn{
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.05);
+    color:var(--accent);
+    padding:10px 14px;border-radius:10px;font-weight:600;
+    cursor:pointer;box-shadow: 0 6px 18px rgba(2,6,23,.5);
+    transition:transform .12s ease, box-shadow .12s ease, opacity .12s;
+  }
+  .btn:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(2,6,23,.55)}
+  .btn.primary{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#04263b;border:0;
+  }
+  .btn.ghost{ color:#cfeafd; background:transparent; border:1px solid rgba(255,255,255,0.04); }
+
+  /* Left: store */
+  .store{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.035);
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  }
+  .store-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:14px;
+  }
+  .item{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+    border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);
+    display:flex;gap:12px;align-items:center;
+  }
+  .thumb{
+    width:72px;height:72px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--gold);
+    box-shadow: inset 0 -12px 30px rgba(0,0,0,.4);
+  }
+  .meta{flex:1}
+  .meta h3{margin:0;font-size:14px}
+  .meta p{margin:6px 0 0 0;font-size:12px;color:rgba(230,238,248,.7)}
+  .price{font-weight:800;color:var(--gold);font-size:13px}
+  .qty{
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  }
+  .qty-controls{display:flex;gap:8px;align-items:center}
+  .qty-controls button{width:36px;height:36px;border-radius:8px;padding:0;font-weight:700}
+  .qty-controls input{width:70px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;text-align:center;font-weight:700}
+
+  .item-foot{display:flex;gap:10px;align-items:center;margin-top:10px;justify-content:space-between}
+  .small-muted{font-size:12px;color:rgba(230,238,248,0.65)}
+
+  /* Right: dashboard */
+  .dashboard{
+    background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.06));
+    border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+    height:100%;
+  }
+  .balance{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .balance h2{margin:0;font-size:18px}
+  .big-num{font-weight:800;color:var(--gold);font-size:16px}
+  .progress{
+    background:rgba(255,255,255,0.04);height:14px;border-radius:999px;margin-top:12px;overflow:hidden;
+  }
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .4s ease}
+  .summary{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .summary .row{display:flex;justify-content:space-between;color:rgba(230,238,248,0.8)}
+  .history{margin-top:12px;max-height:240px;overflow:auto;padding-right:6px}
+  .history .entry{font-size:13px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:8px}
+  .footer-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+  /* responsive */
+  @media (max-width:1100px){
+    .container{grid-template-columns:1fr; width:100%}
+    .dashboard{order:2}
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Spend 1 Quadrillion Dollars!">
+    <header>
+      <div class="title">
+        <div class="logo">Q$</div>
+        <div>
+          <h1>Spend 1 Quadrillion Dollars!</h1>
+          <p class="lead">You've been granted $1,000,000,000,000,000 — spend it all in style. Choose quantities and click buy. No refunds.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn ghost" id="restartBtn" title="Reset everything">🔁 Restart</button>
+        <button class="btn" id="buySelectedBtn" title="Buy quantities selected across items">💸 Buy Selected</button>
+        <button class="btn primary" id="spendRandomBtn" title="Spend a chunk randomly">🎲 Spend Randomly</button>
+      </div>
+    </header>
+
+    <!-- STORE -->
+    <section class="store" aria-labelledby="storeTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <strong id="storeTitle">Mega Store</strong>
+        <div class="small-muted">Select how many of each item to buy</div>
+      </div>
+
+      <div class="store-grid" id="storeGrid" aria-live="polite">
+        <!-- Items inserted by JS -->
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <aside class="dashboard" aria-labelledby="dashTitle">
+      <div class="balance">
+        <div>
+          <h2 id="dashTitle">Your Wallet</h2>
+          <div class="small-muted">Quadrillion challenge</div>
+        </div>
+        <div style="text-align:right">
+          <div class="big-num" id="remainingDisplay">$1,000,000,000,000,000</div>
+          <div class="small-muted" style="font-size:12px">Remaining</div>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="false" title="Percentage spent">
+        <i id="progressBar"></i>
+      </div>
+
+      <div class="summary">
+        <div class="row"><div>Starting Balance</div><div id="startDisplay">$1,000,000,000,000,000</div></div>
+        <div class="row"><div>Selected Total</div><div id="selectedTotal">$0</div></div>
+        <div class="row"><div>Spent</div><div id="spentDisplay">$0</div></div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:8px; align-items:center;">
+        <input id="search" placeholder="Search items (yacht, country...)" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+        <button class="btn ghost" id="resetQuantities">Clear Qtys</button>
+      </div>
+
+      <div class="history" id="history" aria-live="polite">
+        <!-- purchase history -->
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn" id="autoBuyBtn">🛍️ Auto-buy cheap until spent</button>
+        <button class="btn ghost" id="exportBtn">⬇️ Export Receipt</button>
+      </div>
+    </aside>
+  </div>
+
+<script>
+/* ---------- Game data ---------- */
+const QUADRILLION = 1_000_000_000_000_000; // 1e15
+let balance = QUADRILLION;
+let spent = 0;
+let items = [
+  { id:'island', name:'Private Island', price: 50_000_000_000, thumb:'🏝️', desc:'Tropical private island' }, // 50b
+  { id:'yacht', name:'Super Yacht', price: 1_200_000_000, thumb:'🛥️', desc:'Luxe 200m yacht' }, // 1.2b
+  { id:'jet', name:'Private Jet', price: 500_000_000, thumb:'✈️', desc:'Ultra-long-range jet' },
+  { id:'mansion', name:'Mega Mansion', price: 750_000_000, thumb:'🏰', desc:'Palatial estate' },
+  { id:'football', name:'Football Club', price: 4_000_000_000, thumb:'⚽', desc:'Buy a top football club' },
+  { id:'islandchain', name:'Island Nation', price: 600_000_000_000, thumb:'🌴', desc:'Purchase an island country' }, // 600b
+  { id:'stadium', name:'Stadium', price: 2_000_000_000, thumb:'🏟️', desc:'World class stadium' },
+  { id:'art', name:'Masterpiece Art', price: 450_000_000, thumb:'🖼️', desc:'Buy a world-famous painting' },
+  { id:'stock', name:'Big Tech Company', price: 800_000_000_000, thumb:'🏢', desc:'Acquire a major tech firm' }, // 800b
+  { id:'moon', name:'Moon Land Claim', price: 3_000_000_000_000, thumb:'🌕', desc:'A piece of lunar real estate' }, // 3t
+  { id:'satellite', name:'Satellite Network', price: 60_000_000_000, thumb:'🛰️', desc:'Global satellite constellation' },
+  { id:'nuke', name:'Nuclear Submarine', price: 5_000_000_000, thumb:'⚓', desc:'Top-tier submarine' },
+  { id:'charity', name:'Mega Charity Fund', price: 10_000_000_000_000, thumb:'🤝', desc:'Fund global initiatives' }, // 10t
+  { id:'rolex', name:'Diamond Rolex', price: 250_000, thumb:'⌚', desc:'Bling timepiece' },
+  { id:'bitcoin', name:'Bitcoin (1 BTC)', price: 60_000, thumb:'₿', desc:'Buy 1 bitcoin' },
+  { id:'nft', name:'Rare NFT', price: 10_000_000, thumb:'🖼️', desc:'Highly sought digital art' },
+  { id:'movie', name:'Movie Studio', price: 35_000_000_000, thumb:'🎬', desc:'Buy a studio & IP' },
+  { id:'stadium2', name:'Olympic Games', price: 250_000_000_000, thumb:'🏅', desc:'Host the Olympics' },
+  { id:'space', name:'Private Space Mission', price: 20_000_000_000, thumb:'🚀', desc:'Send a private mission to orbit' },
+  { id:'city', name:'Small Country', price: 1_500_000_000_000, thumb:'🏙️', desc:'Buy a small country' }, // 1.5t
+  { id:'volcano', name:'Volcano Relocation', price: 7_000_000_000_000, thumb:'🌋', desc:'Move a volcano (why?)' }, // 7t
+  { id:'tower', name:'Tallest Tower', price: 120_000_000_000, thumb:'🗼', desc:'Build record-breaking tower' },
+  { id:'stadium3', name:'Space Hotel', price: 600_000_000_000, thumb:'🏨', desc:'Luxury orbital hotel' },
+  { id:'bridge', name:'Cross-continental Bridge', price: 900_000_000_000, thumb:'🌉', desc:'Massive engineering marvel' }
+];
+
+// state: quantities selected and purchase log
+let selectedQty = {}; // id -> qty (number)
+let history = [];
+
+/* ---------- Helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+function fmt(n){
+  // format number with commas, preserve cents not needed
+  if (n === null || n === undefined) return '$0';
+  // For very large numbers use toLocaleString
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function fmtBig(n){
+  // nicer: if >= 1e12 show T, >=1e9 show B
+  if (n >= 1e12) return '$' + (n/1e12).toFixed(2) + 'T';
+  if (n >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+  return fmt(n);
+}
+
+/* ---------- Render Store ---------- */
+const storeGrid = $('#storeGrid');
+
+function renderStore(filter = ''){
+  storeGrid.innerHTML = '';
+  const f = filter.trim().toLowerCase();
+  const list = items.filter(it => it.name.toLowerCase().includes(f) || it.desc.toLowerCase().includes(f) || it.id.toLowerCase().includes(f));
+  list.forEach(it => {
+    const qty = selectedQty[it.id] || 0;
+    const card = document.createElement('div');
+    card.className = 'item';
+    card.innerHTML = `
+      <div class="thumb" aria-hidden="true">${it.thumb}</div>
+      <div class="meta">
+        <h3>${it.name}</h3>
+        <div class="small-muted">${it.desc}</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <div class="price">${fmtBig(it.price)}</div>
+          <div class="small-muted" style="margin-left:8px">each</div>
+        </div>
+        <div class="item-foot">
+          <div class="small-muted">Total: <strong id="total-${it.id}">${fmt(0)}</strong></div>
+          <div class="small-muted">Available: <strong>${fmt(balance)}</strong></div>
+        </div>
+      </div>
+
+      <div class="qty" style="min-width:150px">
+        <div class="qty-controls">
+          <button class="btn ghost small" data-act="dec" title="Decrease">−</button>
+          <input type="number" min="0" step="1" value="${qty}" id="input-${it.id}" aria-label="Quantity for ${it.name}" />
+          <button class="btn ghost small" data-act="inc" title="Increase">+</button>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button class="btn" data-act="buy">Buy</button>
+        </div>
+      </div>
+    `;
+
+    // attach handlers
+    const input = card.querySelector(`#input-${it.id}`);
+    const decBtn = card.querySelector('[data-act="dec"]');
+    const incBtn = card.querySelector('[data-act="inc"]');
+    const buyBtn = card.querySelector('[data-act="buy"]');
+    function updateLocalTotal(){
+      const q = Math.max(0, Math.floor(Number(input.value) || 0));
+      selectedQty[it.id] = q;
+      const total = q * it.price;
+      card.querySelector(`#total-${it.id}`).textContent = fmt(total);
+      updateSelectedSummary();
+    }
+
+    decBtn.addEventListener('click', ()=>{ input.value = Math.max(0, (Number(input.value) || 0) - 1); updateLocalTotal(); });
+    incBtn.addEventListener('click', ()=>{ input.value = Math.max(0, (Number(input.value) || 0) + 1); updateLocalTotal(); });
+    input.addEventListener('input', ()=>{ if(input.value === ''){ selectedQty[it.id] = 0; card.querySelector(`#total-${it.id}`).textContent = fmt(0); updateSelectedSummary(); return;} input.value = input.value.replace(/^0+(?=\d)/, ''); updateLocalTotal(); });
+    buyBtn.addEventListener('click', ()=>{ attemptBuySingle(it.id); });
+
+    // init
+    updateLocalTotal();
+    storeGrid.appendChild(card);
+  });
+
+  if(list.length === 0){
+    storeGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; color:rgba(230,238,248,0.6); padding:28px">No items match your search.</div>`;
+  }
+}
+
+/* ---------- Summary & History ---------- */
+function updateSelectedSummary(){
+  let total = 0;
+  for(const id in selectedQty){
+    const it = items.find(x=>x.id===id);
+    if(!it) continue;
+    const q = selectedQty[id] || 0;
+    total += q * it.price;
+  }
+  $('#selectedTotal').textContent = fmt(total);
+  $('#remainingDisplay').textContent = fmt(Math.max(0, balance - total));
+  $('#spentDisplay').textContent = fmt(spent);
+  // progress
+  const pct = Math.min(100, (spent / QUADRILLION) * 100);
+  $('#progressBar').style.width = pct + '%';
+  // highlight totals per visible card
+  for(const id in selectedQty){
+    const el = document.querySelector(`#total-${id}`);
+    if(el){
+      const it = items.find(x=>x.id===id);
+      const v = (selectedQty[id] || 0) * it.price;
+      el.textContent = fmt(v);
+    }
+  }
+}
+
+function addHistory(entry){
+  history.unshift(entry);
+  const container = $('#history');
+  const div = document.createElement('div');
+  div.className = 'entry';
+  div.textContent = entry;
+  container.prepend(div);
+  // limit entries
+  while(container.children.length > 200) container.removeChild(container.lastChild);
+}
+
+/* ---------- Buying logic ---------- */
+function attemptBuySingle(id){
+  const it = items.find(x=>x.id===id);
+  if(!it) return;
+  const qty = Math.max(0, Math.floor(Number(document.querySelector(`#input-${id}`).value) || 0));
+  if(qty <= 0){
+    alert('Choose a quantity greater than 0.');
+    return;
+  }
+  const cost = qty * it.price;
+  if(cost > balance){
+    alert(`You don't have enough. Cost is ${fmt(cost)} but you have ${fmt(balance)} remaining.`);
+    return;
+  }
+  // perform purchase
+  balance -= cost;
+  spent += cost;
+  selectedQty[id] = (selectedQty[id] || 0); // keep selection
+  addHistory(`Bought ${qty} × ${it.name} for ${fmt(cost)}.`);
+  // flash animation on dashboard & update UI
+  flashBalance();
+  // reset qty input for that item to 0
+  document.querySelector(`#input-${id}`).value = 0;
+  selectedQty[id] = 0;
+  renderStore($('#search').value);
+  updateSelectedSummary();
+}
+
+function buySelectedBatch(){
+  // compute total cost and ensure affordability
+  let total = 0;
+  const plan = [];
+  for(const id in selectedQty){
+    const qty = Math.max(0, Math.floor(selectedQty[id] || 0));
+    if(qty === 0) continue;
+    const it = items.find(x=>x.id===id);
+    const cost = qty * it.price;
+    plan.push({id, name:it.name, qty, cost});
+    total += cost;
+  }
+  if(plan.length === 0){
+    alert('No items selected to buy.');
+    return;
+  }
+  if(total > balance){
+    alert(`You cannot afford the selected batch. Total ${fmt(total)} > remaining ${fmt(balance)}`);
+    return;
+  }
+  // confirm quick summary
+  const ok = confirm(`Confirm purchase:\n\n${plan.map(p=>`${p.qty} × ${p.name} — ${fmt(p.cost)}`).join('\n')}\n\nTotal: ${fmt(total)}\nRemaining after: ${fmt(balance - total)}`);
+  if(!ok) return;
+  // execute
+  for(const p of plan){
+    balance -= p.cost;
+    spent += p.cost;
+    addHistory(`Bought ${p.qty} × ${p.name} for ${fmt(p.cost)}.`);
+    selectedQty[p.id] = 0;
+    const inp = document.querySelector(`#input-${p.id}`);
+    if(inp) inp.value = 0;
+  }
+  renderStore($('#search').value);
+  updateSelectedSummary();
+  flashBalance();
+}
+
+/* ---------- Misc tools ---------- */
+function flashBalance(){
+  const el = $('#remainingDisplay');
+  el.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:280});
+}
+
+/* ---------- Restart / Reset ---------- */
+function restartGame(){
+  if(!confirm('Restart the game? This will reset all purchases and balance.')) return;
+  balance = QUADRILLION;
+  spent = 0;
+  selectedQty = {};
+  history = [];
+  $('#history').innerHTML = '';
+  renderStore('');
+  updateSelectedSummary();
+}
+
+/* ---------- Search & UI hooks ---------- */
+$('#search').addEventListener('input', (e)=> renderStore(e.target.value));
+$('#resetQuantities').addEventListener('click', ()=>{ selectedQty = {}; $$('#storeGrid input[type="number"]').forEach(i=>i.value=0); updateSelectedSummary(); });
+$('#restartBtn').addEventListener('click', restartGame);
+$('#buySelectedBtn').addEventListener('click', buySelectedBatch);
+
+/* ---------- Extra fun actions ---------- */
+$('#spendRandomBtn').addEventListener('click', ()=>{
+  // spend a random chunk: pick random items & quantities until we spend between 0.5% - 5% of remaining
+  let target = Math.max(1, Math.floor((Math.random()*0.045 + 0.005) * balance));
+  const plan = [];
+  const pool = [...items];
+  while(target > 0 && pool.length){
+    const pick = pool[Math.floor(Math.random()*pool.length)];
+    const maxQty = Math.floor(target / pick.price);
+    if(maxQty <= 0){
+      // remove this item (can't buy)
+      const idx = pool.indexOf(pick); if(idx>=0) pool.splice(idx,1); continue;
+    }
+    const qty = Math.max(1, Math.floor(Math.random() * Math.min(5, maxQty)));
+    plan.push({id:pick.id, name:pick.name, qty, cost: pick.price * qty});
+    target -= pick.price * qty;
+  }
+  if(plan.length === 0){ alert('Could not find random purchase (balance maybe too low).'); return; }
+  const total = plan.reduce((s,p)=>s+p.cost,0);
+  if(total > balance){ alert('Random selection overshot your balance, try again.'); return; }
+  plan.forEach(p => {
+    balance -= p.cost; spent += p.cost; addHistory(`Random: ${p.qty} × ${p.name} for ${fmt(p.cost)}`);
+  });
+  renderStore($('#search').value); updateSelectedSummary(); flashBalance();
+});
+
+/* ---------- Auto-buy cheap items until spent ---------- */
+$('#autoBuyBtn').addEventListener('click', ()=>{
+  let remaining = balance;
+  // buy cheapest items first until < min price
+  const sorted = [...items].sort((a,b)=>a.price-b.price);
+  let any = false;
+  for(const it of sorted){
+    if(it.price <= 0) continue;
+    const maxQty = Math.floor(remaining / it.price);
+    if(maxQty <= 0) continue;
+    // buy up to max 1000 at a time to avoid enormous loops
+    const qty = Math.min(maxQty, 1000000);
+    const cost = qty * it.price;
+    remaining -= cost; balance -= cost; spent += cost; any = true;
+    addHistory(`Auto-bought ${qty} × ${it.name} for ${fmt(cost)}`);
+  }
+  if(!any) { alert('Nothing affordable to auto-buy.'); return; }
+  renderStore($('#search').value); updateSelectedSummary(); flashBalance();
+});
+
+/* ---------- Export receipt ---------- */
+$('#exportBtn').addEventListener('click', ()=>{
+  if(history.length === 0) { alert('No purchases yet.'); return; }
+  const text = `Spend 1 Quadrillion - Receipt\n\nRemaining: ${fmt(balance)}\nSpent: ${fmt(spent)}\n\nPurchases:\n${history.slice().reverse().join('\n')}`;
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'receipt.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+});
+
+/* ---------- Batch buy button on page load ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderStore('');
+  updateSelectedSummary();
+});
+
+/* ---------- Keyboard: Enter buys selected ---------- */
+window.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' && (document.activeElement === document.body || document.activeElement.tagName === 'INPUT')) {
+    // don't trigger if focused on numeric qty (that might be accidental)
+    if(document.activeElement && document.activeElement.type === 'number') return;
+    buySelectedBatch();
+  }
+});
+</script>
+</body>
+</html>
